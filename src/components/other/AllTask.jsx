@@ -1,35 +1,66 @@
-import React, { useContext } from 'react'
-import { AuthContext } from '../../context/AuthProvider'
+import React, { useContext } from "react";
+import { AuthContext } from "../../context/AuthProvider";
+import { motion } from "framer-motion";
 
 const AllTask = () => {
+  const [userData] = useContext(AuthContext);
 
-   const [userData,setUserData] =  useContext(AuthContext)
-
-   
   return (
-    <div className='bg-[#1c1c1c] p-5 rounded mt-5'>
-        <div className='bg-red-400 mb-2 py-2 px-4 flex justify-between rounded'>
-            <h2 className='text-lg font-medium w-1/5'>Employee Name</h2>
-            <h3 className='text-lg font-medium w-1/5'>New Task</h3>
-            <h5 className='text-lg font-medium w-1/5'>Active Task</h5>
-            <h5 className='text-lg font-medium w-1/5'>Completed</h5>
-            <h5 className='text-lg font-medium w-1/5'>Failed</h5>
-        </div>
-        <div className=''>
-        {userData.map(function(elem,idx){
-            return <div key={idx} className='border-2 border-emerald-500 mb-2 py-2 px-4 flex justify-between rounded'>
-            <h2 className='text-lg font-medium  w-1/5'>{elem.firstName}</h2>
-            <h3 className='text-lg font-medium w-1/5 text-blue-400'>{elem.taskCounts.newTask}</h3>
-            <h5 className='text-lg font-medium w-1/5 text-yellow-400'>{elem.taskCounts.active}</h5>
-            <h5 className='text-lg font-medium w-1/5 text-white'>{elem.taskCounts.completed}</h5>
-            <h5 className='text-lg font-medium w-1/5 text-red-600'>{elem.taskCounts.failed}</h5>
-        </div>
-        })}
-        </div>
-        
-        
-    </div>
-  )
-}
+    <div className="mt-6">
+      <h2 className="text-xl font-semibold text-emerald-700 mb-4">
+        📋 Employee Task Overview
+      </h2>
 
-export default AllTask
+      <div className="max-h-[70vh] overflow-y-auto space-y-4">
+        {userData.map((employee, idx) => (
+          <motion.div
+            key={idx}
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.4, delay: idx * 0.1 }}
+            className="bg-white rounded-2xl shadow-lg p-5 border border-emerald-100 hover:shadow-2xl transition-shadow duration-300"
+          >
+            <h3 className="text-lg font-semibold text-gray-700 mb-2">
+              {employee.firstName} 👤
+            </h3>
+
+            <div className="grid grid-cols-5 gap-4 text-center">
+              <div className="p-2 bg-blue-100 rounded-lg">
+                <span className="block text-sm text-gray-500">New</span>
+                <span className="font-bold text-lg text-blue-600">
+                  {employee.taskCounts.newTask}
+                </span>
+              </div>
+              <div className="p-2 bg-yellow-100 rounded-lg">
+                <span className="block text-sm text-gray-500">Active</span>
+                <span className="font-bold text-lg text-yellow-600">
+                  {employee.taskCounts.active}
+                </span>
+              </div>
+              <div className="p-2 bg-green-100 rounded-lg">
+                <span className="block text-sm text-gray-500">Completed</span>
+                <span className="font-bold text-lg text-green-600">
+                  {employee.taskCounts.completed}
+                </span>
+              </div>
+              <div className="p-2 bg-red-100 rounded-lg">
+                <span className="block text-sm text-gray-500">Failed</span>
+                <span className="font-bold text-lg text-red-600">
+                  {employee.taskCounts.failed}
+                </span>
+              </div>
+              <div className="p-2">
+                {/* Optional: Add button to view details */}
+                <button className="text-xs bg-emerald-600 text-white py-1 px-3 rounded hover:bg-emerald-700 transition">
+                  View Tasks
+                </button>
+              </div>
+            </div>
+          </motion.div>
+        ))}
+      </div>
+    </div>
+  );
+};
+
+export default AllTask;

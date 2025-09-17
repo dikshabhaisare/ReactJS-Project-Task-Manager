@@ -1,50 +1,49 @@
-import React, { useState } from 'react'
+import React, { useState } from "react";
 
-const Login = ({handleLogin}) => {
+const Login = ({ handleLogin }) => {
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
 
-    
-
-    const [email, setEmail] = useState('')
-    const [password, setPassword] = useState('')
-
-
-    const submitHandler = (e)=>{
-        e.preventDefault()
-        handleLogin(email,password)
-        setEmail("")
-        setPassword("")
-    }
-
+  const submitHandler = (e) => {
+    e.preventDefault();
+    handleLogin(email, password);
+    setEmail("");
+    setPassword("");
+  };
 
   return (
-    <div className='flex h-screen w-screen items-center justify-center'>
-        <div className='border-2 rounded-xl border-emerald-600 p-20'>
-            <form 
-            onSubmit={(e)=>{
-                submitHandler(e)
-            }}
-            className='flex flex-col items-center justify-center'
-            >
-                <input 
-                value={email}
-                onChange={(e)=>{
-                    setEmail(e.target.value)
-                }}
-                required 
-                className='outline-none bg-transparent border-2 border-emerald-600 font-medium text-lg py-2 px-6 rounded-full placeholder:text-gray-400' type="email" placeholder='Enter your email' 
-                />
-                <input
-                value={password}
-                onChange={(e)=>{
-                    setPassword(e.target.value)
-                }}
-                required 
-                className='outline-none bg-transparent border-2 border-emerald-600 font-medium text-lg py-2 px-6 rounded-full mt-3 placeholder:text-gray-400' type="password" placeholder='Enter password' />
-                <button className='mt-7 text-white border-none outline-none hover:bg-emerald-700 font-semibold bg-emerald-600 text-lg py-2 px-8 w-full rounded-full placeholder:text-white'>Log in</button>
-            </form>
-        </div>
+    <div className="flex items-center justify-center min-h-screen bg-gradient-to-r from-gray-900 via-gray-800 to-gray-900">
+      <div className="w-full max-w-md p-10 bg-gray-800 rounded-2xl shadow-2xl border border-gray-700">
+        <h2 className="text-4xl font-bold text-center text-white mb-8">
+          Welcome Back
+        </h2>
+        <form onSubmit={submitHandler} className="flex flex-col gap-5">
+          <input
+            type="email"
+            placeholder="Email"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            required
+            className="w-full px-5 py-3 rounded-xl outline-none text-gray-900 focus:ring-2 focus:ring-emerald-500 transition"
+          />
+          <input
+            type="password"
+            placeholder="Password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            required
+            className="w-full px-5 py-3 rounded-xl outline-none text-gray-900 focus:ring-2 focus:ring-emerald-500 transition"
+          />
+          <button
+            type="submit"
+            className="w-full py-3 mt-2 font-semibold text-white bg-emerald-600 rounded-xl hover:bg-emerald-700 transition-all"
+          >
+            Log In
+          </button>
+        </form>
+      </div>
     </div>
-  )
-}
+  );
+};
 
-export default Login
+export default Login;
